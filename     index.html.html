@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CC Concept KG Helmig – Baustoffhandel, Lieferung und Einlagerung von Baustoffen.">
+  <title>CC Concept KG Helmig | Baustoffhandel & Logistik</title>
+  <style>
+    :root {
+      --navy: #172b3a;
+      --blue: #24465b;
+      --orange: #e58b36;
+      --cream: #f5f3ee;
+      --ink: #202a30;
+      --muted: #66737b;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      line-height: 1.6;
+      background: var(--white);
+    }
+    a { color: inherit; }
+    .topbar {
+      background: var(--navy);
+      color: #e9eef1;
+      padding: 9px 6%;
+      font-size: 13px;
+      letter-spacing: .04em;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 22px 6%;
+      background: #fff;
+    }
+    .brand { display: flex; align-items: center; gap: 13px; text-decoration: none; }
+    .brand-mark {
+      width: 48px; height: 48px; display: grid; place-items: center;
+      background: var(--orange); color: var(--navy); font-weight: 900;
+      font-size: 17px; letter-spacing: -1px;
+    }
+    .brand-name { font-weight: 800; color: var(--navy); line-height: 1.15; }
+    .brand-name small { display: block; margin-top: 4px; font-size: 10px; letter-spacing: .18em; color: var(--muted); }
+    nav { display: flex; gap: 28px; align-items: center; }
+    nav a { text-decoration: none; color: #34444e; font-size: 14px; font-weight: 700; }
+    nav a:hover { color: var(--orange); }
+    .button {
+      display: inline-block; padding: 13px 21px; background: var(--orange);
+      color: var(--navy); text-decoration: none; font-weight: 800;
+      border-radius: 3px; transition: transform .2s, background .2s;
+    }
+    .button:hover { background: #f0a452; transform: translateY(-2px); }
+    .hero {
+      min-height: 560px; display: flex; align-items: center;
+      padding: 80px 8%; color: white; position: relative; overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(16,34,47,.96) 0%, rgba(16,34,47,.86) 48%, rgba(16,34,47,.35) 100%),
+        linear-gradient(135deg, #536a77 0%, #253f50 52%, #172b3a 100%);
+    }
+    .hero:after {
+      content: ""; position: absolute; right: -5%; bottom: -28%;
+      width: 58%; height: 90%; border: 2px solid rgba(255,255,255,.12);
+      transform: rotate(-23deg); box-shadow: 0 0 0 34px rgba(255,255,255,.035), 0 0 0 68px rgba(255,255,255,.025);
+    }
+    .hero-content { max-width: 690px; position: relative; z-index: 1; }
+    .eyebrow { color: #f1ad69; font-weight: 800; text-transform: uppercase; letter-spacing: .18em; font-size: 12px; }
+    h1 { font-size: clamp(38px, 6vw, 68px); line-height: 1.05; margin: 18px 0 22px; letter-spacing: -.035em; }
+    .hero p { max-width: 570px; color: #e0e7eb; font-size: 18px; margin: 0 0 32px; }
+    .hero .button { margin-right: 12px; }
+    .text-link { color: white; font-weight: 700; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.5); padding-bottom: 5px; }
+    .section { padding: 86px 8%; }
+    .section-head { max-width: 700px; margin-bottom: 42px; }
+    .section-head .eyebrow { color: #bd712b; }
+    h2 { color: var(--navy); font-size: clamp(30px, 4vw, 43px); line-height: 1.15; margin: 12px 0 15px; letter-spacing: -.025em; }
+    .section-head p { color: var(--muted); margin: 0; font-size: 17px; }
+    .services { background: var(--cream); }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card { background: white; padding: 30px 27px; border-top: 4px solid var(--orange); min-height: 235px; box-shadow: 0 8px 26px rgba(23,43,58,.05); }
+    .number { color: #d8893c; font-weight: 900; font-size: 13px; letter-spacing: .12em; }
+    .card h3 { color: var(--navy); font-size: 22px; margin: 18px 0 10px; }
+    .card p { color: var(--muted); margin: 0; }
+    .about { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: center; }
+    .about-panel {
+      min-height: 330px; background: var(--navy); color: white; padding: 42px;
+      display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden;
+    }
+    .about-panel:before, .about-panel:after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.15); transform: rotate(35deg); }
+    .about-panel:before { width: 250px; height: 250px; right: -60px; top: -70px; }
+    .about-panel:after { width: 180px; height: 180px; right: 0; top: -20px; }
+    .about-panel strong { font-size: 30px; line-height: 1.15; position: relative; z-index: 1; }
+    .about-panel span { color: #f1ad69; text-transform: uppercase; letter-spacing: .16em; font-size: 11px; margin-bottom: 12px; position: relative; z-index: 1; }
+    .about-copy p { color: var(--muted); font-size: 16px; }
+    .contact { background: var(--navy); color: white; }
+    .contact h2 { color: white; }
+    .contact .section-head p { color: #d0dbe1; }
+    .contact-box { display: flex; justify-content: space-between; align-items: center; gap: 25px; border-top: 1px solid rgba(255,255,255,.2); padding-top: 28px; }
+    .contact-box p { margin: 0; color: #d0dbe1; }
+    footer { background: #10202b; color: #b9c4ca; padding: 24px 8%; display: flex; justify-content: space-between; gap: 20px; font-size: 13px; }
+    footer a { text-decoration: none; }
+    @media (max-width: 760px) {
+      header { align-items: flex-start; flex-direction: column; }
+      nav { width: 100%; gap: 16px; flex-wrap: wrap; }
+      .hero { min-height: 510px; padding: 65px 7%; }
+      .hero p { font-size: 16px; }
+      .section { padding: 65px 7%; }
+      .cards, .about { grid-template-columns: 1fr; }
+      .about { gap: 30px; }
+      .contact-box, footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">BAUSTOFFHANDEL · LIEFERUNG · EINLAGERUNG</div>
+  <header>
+    <a class="brand" href="#start" aria-label="CC Concept KG Helmig Startseite">
+      <div class="brand-mark">CC</div>
+      <div class="brand-name">CC CONCEPT KG HELMIG<small>BAUSTOFFE & LOGISTIK</small></div>
+    </a>
+    <nav>
+      <a href="#leistungen">Leistungen</a>
+      <a href="#unternehmen">Unternehmen</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="start">
+      <div class="hero-content">
+        <div class="eyebrow">Ihr Partner rund um Baustoffe</div>
+        <h1>Baustoffe.<br>Lieferung.<br>Einlagerung.</h1>
+        <p>CC Concept KG Helmig – Ihr Ansprechpartner für den Handel, die zuverlässige Lieferung und die Einlagerung von Baustoffen.</p>
+        <a class="button" href="#kontakt">Kontakt aufnehmen</a>
+        <a class="text-link" href="#leistungen">Unsere Leistungen entdecken</a>
+      </div>
+    </section>
+
+    <section class="section services" id="leistungen">
+      <div class="section-head">
+        <div class="eyebrow">Was wir anbieten</div>
+        <h2>Unsere Leistungen</h2>
+        <p>Von der Beschaffung bis zur Lagerung: Wir unterstützen Sie rund um Ihre Baustoffe.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="number">01 / HANDEL</div>
+          <h3>Baustoffhandel</h3>
+          <p>Handel mit Baustoffen für unterschiedliche Bauvorhaben. Sprechen Sie uns an – wir helfen Ihnen gerne weiter.</p>
+        </article>
+        <article class="card">
+          <div class="number">02 / TRANSPORT</div>
+          <h3>Lieferung von Baustoffen</h3>
+          <p>Wir kümmern uns um die Lieferung Ihrer Baustoffe – damit das benötigte Material dort ankommt, wo es gebraucht wird.</p>
+        </article>
+        <article class="card">
+          <div class="number">03 / LAGERUNG</div>
+          <h3>Einlagerung von Baustoffen</h3>
+          <p>Sie benötigen eine Lagermöglichkeit für Baustoffe? Sprechen Sie mit uns über Ihre Anforderungen.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section about" id="unternehmen">
+      <div class="about-panel">
+        <span>CC Concept KG Helmig</span>
+        <strong>Alles rund um Baustoffe – aus einer Hand.</strong>
+      </div>
+      <div class="about-copy">
+        <div class="eyebrow">Das Unternehmen</div>
+        <h2>Praktische Lösungen für Ihr Bauvorhaben.</h2>
+        <p>Ob Baustoffhandel, Lieferung oder Einlagerung: CC Concept KG Helmig bündelt wichtige Leistungen rund um Baustoffe.</p>
+        <p>Sie haben Fragen oder möchten ein konkretes Anliegen besprechen? Nehmen Sie Kontakt mit uns auf. Wir freuen uns auf Ihre Anfrage.</p>
+      </div>
+    </section>
+
+    <section class="section contact" id="kontakt">
+      <div class="section-head">
+        <div class="eyebrow">Wir sind für Sie da</div>
+        <h2>Sie haben eine Anfrage?</h2>
+        <p>Kontaktieren Sie CC Concept KG Helmig. Wir freuen uns darauf, von Ihnen zu hören.</p>
+      </div>
+      <div class="contact-box">
+        <p><strong>CC Concept KG Helmig</strong><br>Zeitz, Deutschland<br><a href="mailto:ccconcept-kghelmig@gmx.de">ccconcept-kghelmig@gmx.de</a><br>Baustoffhandel · Lieferung · Einlagerung</p>
+<a class="button" href="mailto:ccconcept-kghelmig@gmx.de">E-Mail schreiben</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> CC Concept KG Helmig</span>
+    <span>Impressum und Datenschutzhinweise vor Veröffentlichung ergänzen.</span>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
